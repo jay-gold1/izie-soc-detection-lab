@@ -1,0 +1,5 @@
+```Izie - PIN spraying | High | MITRE T1110.003 Password Spraying | one IP failing sign-in on 5+ different accounts in 10 minutes```
+log_type="izie_security" event="auth.login" outcome="failure" (reason IN ("unknown_account", "wrong_pin", "locked"))
+| bin _time span=10m
+| stats dc(target_phone_hash) as value_count by _time src_ip
+| search value_count >= 5

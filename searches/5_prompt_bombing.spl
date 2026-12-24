@@ -1,0 +1,5 @@
+```Izie - M-Pesa prompt bombing | Medium | MITRE T1621 MFA Request Generation | 5+ M-Pesa PIN prompts to one phone in 10 minutes```
+log_type="izie_security" event="payment.prompt"
+| bin _time span=10m
+| stats count as event_count by _time payer_phone_hash
+| search event_count >= 5

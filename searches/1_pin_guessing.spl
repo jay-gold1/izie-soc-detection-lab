@@ -1,0 +1,5 @@
+```Izie - PIN guessing | Medium | MITRE T1110.001 Password Guessing | 5+ wrong PINs on one account in 10 minutes```
+log_type="izie_security" event="pin.check" outcome="failure" (pin_type IN ("personal", "business"))
+| bin _time span=10m
+| stats count as event_count by _time target_id
+| search event_count >= 5

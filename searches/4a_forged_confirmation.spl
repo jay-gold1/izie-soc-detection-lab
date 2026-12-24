@@ -1,0 +1,2 @@
+```Izie - Forged payment confirmation | High | MITRE T1565.002 Transmitted Data Manipulation | confirmation that does not match the payment requested```
+log_type="izie_security" event="payment.callback" (reason IN ("amount_mismatch", "receipt_mismatch", "status_conflict", "unknown_prompt", "malformed"))

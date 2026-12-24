@@ -1,0 +1,2 @@
+```Izie - Business till changed | High | MITRE T1098 Account Manipulation | M-Pesa till changed after the first one was set```
+log_type="izie_security" event="business.till_changed" old_short_code=*

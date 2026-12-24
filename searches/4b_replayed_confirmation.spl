@@ -1,0 +1,5 @@
+```Izie - Replayed payment confirmation | Medium | MITRE T1565.002 Transmitted Data Manipulation | same confirmation 3+ times in 10 minutes```
+log_type="izie_security" event="payment.callback" reason="repeat"
+| bin _time span=10m
+| stats count as event_count by _time checkout_id
+| search event_count >= 3
